@@ -402,7 +402,7 @@ while True:
             logger.warning("Request timeout, retrying...")
             continue
         logger.debug(resp)
-        if resp["isSuccess"]:
+        if resp.get("isSuccess", False) is True:
             logger.success("Success")
             if paymentMethod == "ali":
                 order_id = resp.get("result",{}).get("outTradeNo","Unknown")

@@ -1,5 +1,6 @@
 import requests
 import os
+import sys
 if os.path.exists(".ciappo_token"):
     with open(".ciappo_token", "r") as f:
         token = f.read().strip()
@@ -8,7 +9,10 @@ else:
     with open(".ciappo_token", "w") as f:
         f.write(token)
 # https://www.allcpp.cn/api/tk/getList.do?index=1&platform=1&size=20&type=0
-endpoint = "www.allcpp.cn"
+if len(sys.argv) > 1:
+    endpoint = sys.argv[1]
+else:
+    endpoint = "www.allcpp.cn"
 resp = requests.get(
     f"https://{endpoint}/api/tk/getList.do",
     headers={
