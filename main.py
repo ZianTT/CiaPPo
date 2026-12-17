@@ -445,6 +445,9 @@ while True:
         else:
             if resp.get("message") == "通道拥挤，请稍后再试":
                 time.sleep(1)
+            if resp.get("message") == "相同证件限购一张":
+                logger.error("You have already bought a ticket with the same purchaser, please use another purchaser.")
+                os._exit(0)
             logger.info(f"Failed, {resp['message']}")
         time.sleep(ttl)
     except Exception as e:
