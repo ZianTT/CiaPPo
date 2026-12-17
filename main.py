@@ -225,8 +225,10 @@ if eventMainId is None:
     logger.error("Event main id is None")
     os._exit(0)
 
+type_headers = headers.copy()
+type_headers["Host"] = "www.allcpp.cn"
 ticketTypes = session.get(
-    "https://www.allcpp.cn/allcpp/ticket/getTicketTypeList.do",
+    f"https://{endpoint}/allcpp/ticket/getTicketTypeList.do",
     params={
         "eventMainId": eventMainId,
         "ticketMainId": "0",
@@ -238,7 +240,8 @@ ticketTypes = session.get(
         "deviceSpec": "jiushangchupinbishujingpin",
         "token": token,
     },
-    headers=headers,
+    headers=type_headers,
+    verify=False
 )
 if ticketTypes.headers.get("Content-Type","").startswith("text/html"):
     logger.error("Login failed, maybe token is invalid")
@@ -281,8 +284,10 @@ logger.info(f"Ticket Sell Start Time: {time.strftime('%Y-%m-%d %H:%M:%S', time.l
 
 logger.info(f"Selected Ticket Type: {ticketTypeId} {ticketTypeName}")
 
+purchaser_headers = headers.copy()
+purchaser_headers["Host"] = "www.allcpp.cn"
 purchaser = session.get(
-    "https://www.allcpp.cn/allcpp/user/purchaser/getList.do",
+    f"https://{endpoint}/allcpp/user/purchaser/getList.do",
     params={
         "appVersion": "3.25.2",
         "deviceVersion": "35",
@@ -292,7 +297,8 @@ purchaser = session.get(
         "deviceSpec": "jiushangchupinbishujingpin",
         "token": token,
     },
-    headers=headers,
+    headers=purchaser_headers,
+    verify=False
 ).json()
 logger.debug(f"Purchaser: {purchaser}")
 if type(purchaser) is not list:
@@ -437,6 +443,8 @@ while True:
             time.sleep(100000)
             break
         else:
+            if resp.get("message") == "通道拥挤，请稍后再试":
+                time.sleep(1)
             logger.info(f"Failed, {resp['message']}")
         time.sleep(ttl)
     except Exception as e:
