@@ -329,7 +329,7 @@ if paymentMethod is None:
     logger.error("Payment method is None")
     os._exit(0)
 
-ttl = questionary.text("TTL (miliseconds):", default="1000").ask()
+ttl = questionary.text("TTL (miliseconds):", default="0").ask()
 if not ttl.isdigit():
     logger.error("TTL must be a number")
     os._exit(0)
@@ -369,7 +369,8 @@ while True:
         ).hexdigest()
         pay_headers = headers
         pay_headers["Host"] = "www.allcpp.cn"
-        resp = session.post(
+        try:
+            resp = session.post(
             f"https://{endpoint}/api/ticket/pay/{paymentMethod}.do",
             params={
                 "appVersion": "3.25.2",
@@ -389,9 +390,13 @@ while True:
                 "ticketTypeId": ticketTypeId,
                 "timeStamp": timestamp,
             },
-            timeout=1,
+            timeout=2,
             verify=False
         ).json()
+        # TimeoutError
+        except requests.exceptions.ReadTimeout:
+            logger.warning("Request timeout, retrying...")
+            continue
         logger.debug(resp)
         if resp["isSuccess"]:
             logger.success("Success")
