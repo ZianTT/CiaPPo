@@ -9,6 +9,10 @@ import tempfile
 import hashlib
 session = requests.Session()
 
+session.headers.update(
+    {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0"}
+)
+
 from requests.packages.urllib3.exceptions import InsecureRequestWarning
 requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
@@ -216,7 +220,7 @@ else:
 
 
 
-eventMainId = questionary.text("Event Main Id:", default="5476").ask()
+eventMainId = questionary.text("Event Main Id:", default="7454").ask()
 if eventMainId is None:
     logger.error("Event main id is None")
     os._exit(0)
