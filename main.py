@@ -69,8 +69,6 @@ sentry_sdk.init(
     release=VERSION,
     attach_stacktrace=True,
     integrations=[sentry_loguru],
-    send_default_pii=True,
-    traces_sample_rate=1.0,
 )
 
 print(r"""
