@@ -60,7 +60,7 @@ else:
         + "</cyan> | <level>{level: <8}</level> | <level>{message}</level>",
     )
 
-VERSION = "v1.3.0"
+VERSION = "v1.3.1"
 
 sentry_loguru = LoguruIntegration(
     level=LoggingLevels.DEBUG.value, event_level=LoggingLevels.CRITICAL.value
