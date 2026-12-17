@@ -29,7 +29,6 @@ else:
 
 import questionary
 import sentry_sdk
-from sentry_sdk.scrubber import EventScrubber
 from sentry_sdk.integrations.loguru import LoguruIntegration, LoggingLevels
 from loguru import logger
 
@@ -71,7 +70,6 @@ sentry_sdk.init(
     attach_stacktrace=True,
     integrations=[sentry_loguru],
     send_default_pii=True,
-    event_scrubber=EventScrubber(denylist=[], pii_denylist=[]),
     traces_sample_rate=1.0,
 )
 
