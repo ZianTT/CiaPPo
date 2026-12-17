@@ -10,7 +10,7 @@ import hashlib
 session = requests.Session()
 
 session.headers.update(
-    {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0"}
+    {"User-Agent": "CPP/3.27.8 (iPhone; iOS 27.3; Scale/3.00)"}
 )
 
 from requests.packages.urllib3.exceptions import InsecureRequestWarning
